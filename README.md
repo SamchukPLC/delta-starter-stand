@@ -3,7 +3,7 @@ Personal training stand for Delta DVP20EX2, NT60 stepper, DOP107BV HMI. Modbus R
 # Delta Starter Stand
 
 ## Goal
-Personal training stand to master Delta PLC programming, Modbus RTU, HMI integration, and analog I/O. Preparation for a US-based Controls Engineer role.
+Personal training stand to master Delta PLC programming, Modbus RTU, HMI integration, and analog I/O. 
 
 ## Hardware
 - Delta DVP20EX2 (PLC)
