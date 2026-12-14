@@ -17,7 +17,7 @@ Personal training stand to master Delta PLC programming, Modbus RTU, HMI integra
 - [x] Modbus RTU frame captured (Slave ID: 4, Baud: 9600 8N1)
   - Run Forward: `04 06 00 12 00 03 69 9B`
   - Stop: `04 06 00 12 00 06 A9 98`
-- [ ] Replicate frame from DVP20EX2 via ISPSoft
+- [x] Replicate frame from DVP20EX2 via ISPSoft
 - [ ] HMI screen for manual control
 - [ ] Analog input scaling
 - [ ] Encoder RPM display
