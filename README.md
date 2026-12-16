@@ -14,15 +14,15 @@ Personal training stand to master Delta PLC programming, Modbus RTU, HMI integra
 
 ## Current Status
 - [x] PC ↔ NT60 communication verified (via USB-RS485)
-- [x] Modbus RTU frame captured (Slave ID: 4, 9600 8E1)
-  - Run Forward: `04 06 00 12 00 03 69 9B`
-  - Stop: `04 06 00 12 00 06 A9 98`
+- [x] Modbus RTU frame captured (Slave ID: 4, 115200 8N1)
 - [x] DVP20EX2 programmed as Modbus RTU Master on COM2
 - [x] Stepper motor runs/stops from PLC via MODRW
-- [ ] HMI screen for manual control
-- [ ] Speed control via Modbus register
-- [ ] Analog input scaling
-- [ ] Encoder RPM display
+- [x] Speed control via Modbus register 77
+- [x] Readback via MODRW (received data in system register D1296)
+- [x] Unified MODRW with dynamic operands (D0–D3) and busy interlock M20
+- [ ] HMI screen for manual control (DOP107BV)
+- [ ] Analog input scaling (4-20mA / 0-10V)
+- [ ] Encoder → RPM display
 
 ## Documentation
 - `docs/notes.md` — engineering log
