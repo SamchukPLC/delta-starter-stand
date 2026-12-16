@@ -1,0 +1,35 @@
+# NT60 Stepper Driver — Modbus Register Map (Summary)
+
+## Communication Settings
+- Protocol: Modbus RTU
+- Slave ID: 4 (set by DIP switches SW1–SW5)
+- Baud rate: 115200, 8 data bits, 1 stop bit, parity None (8N1)
+- DVP20EX2 COM2 init: `D1120 = 16#00C1`, `M1143 = ON` (RTU), `M1120 = ON`, `D1129 = 100`
+
+## Verified Registers
+| Reg (Dec) | Reg (Hex) | Function | Meaning | Values / Notes |
+|-----------|-----------|----------|---------|----------------|
+| 18 | 0x0012 | 06 W | Control word | 3 = run/forward (jog), 6 = stop |
+| 72 | 0x0048 | R/W | Max speed (point mode) | RPM, [0, 3000], default 600 |
+| 77 | 0x004D | R/W | Point speed | RPM, [0, 3000], default 600 |
+
+## Other Motion Registers (from manual)
+| Reg | Meaning | Range / Default |
+|-----|---------|-----------------|
+| 70 | Accel at point motion (R/S²) | [10, 1000], 200 |
+| 71 | Decel at point motion (R/S²) | [10, 1000], 200 |
+| 73 | Pulse count low 16-bit | 32-bit signed combined with 74 |
+| 74 | Pulse count high 16-bit | -16777216 … +16777216 |
+| 75 | Point acceleration (R/S²) | [10, 1000], 100 |
+| 76 | Point deceleration (R/S²) | [10, 1000], 100 |
+| 78 | Emergency stop decel (R/S²) | [10, 1000], 500 |
+| 84 | Pulse mode | 0 = incremental, 1 = absolute |
+| 85 | Counter zeroing | Write 1 to reset internal pulse counter |
+
+## PLC Specifics (DVP20EX2 COM2)
+- Function 06 (write single register): data taken from S operand (`D0`).
+- Function 03 (read holding registers): **received data goes to system register `D1296`**, not to S operand.
+- Handshake:
+  - Set `M1122` to trigger send.
+  - Completion: `M1127` (done) / `M1129` (timeout).
+  - Reset `M1122`, `M0`, `M20` on rising edge of `M1127` or `M1129`.
