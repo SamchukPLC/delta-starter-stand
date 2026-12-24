@@ -20,7 +20,7 @@ Personal training stand to master Delta PLC programming, Modbus RTU, HMI integra
 - [x] Speed control via Modbus register 77
 - [x] Readback via MODRW (received data in system register D1296)
 - [x] Unified MODRW with dynamic operands (D0–D3) and busy interlock M20
-- [ ] HMI screen for manual control (DOP107BV)
+- [x] HMI screen for manual control (DOP107BV)
 - [ ] Analog input scaling (4-20mA / 0-10V)
 - [ ] Encoder → RPM display
 
